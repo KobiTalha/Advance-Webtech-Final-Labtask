@@ -6,8 +6,13 @@ import { initialStudents } from './data/students';
 
 export default function App() {
   const [students, setStudents] = useState([]);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
-    setStudents(initialStudents);
+    const timer = setTimeout(() => {
+      setStudents(initialStudents);
+      setLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
   }, []);
   return (
     <div className="dashboard">
@@ -25,7 +30,7 @@ export default function App() {
         </section>
         <section id="students" aria-labelledby="students-heading">
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
-          <div className="student-grid">{students.map(student => <StudentCard key={student.id} {...student} />)}</div>
+          <p role="status">{loading ? "Loading students..." : `${students.length} students loaded`}</p><div className="student-grid">{students.map(student => <StudentCard key={student.id} {...student} />)}</div>
         </section>
       </main>
       <footer id="about">Campus / Student success, together.</footer>
@@ -33,5 +38,6 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
