@@ -1,15 +1,24 @@
-﻿import { canonicalId, validateStudent } from '../utils/validation';
+﻿import { readStudents, STORAGE_KEY } from '../utils/storage';
+import { canonicalId, validateStudent } from '../utils/validation';
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { StudentContext } from './StudentContext';
 import { initialStudents } from '../data/students';
 export default function StudentProvider({ children }) {
-  const [students, setStudents] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [saved] = useState(readStudents);
+  const [students, setStudents] = useState(saved.students ?? []);
+  const [storageWarning, setStorageWarning] = useState(saved.warning);
+  const [loading, setLoading] = useState(saved.students === null);
   useEffect(() => {
+    if (saved.students !== null) return;
     const timer = setTimeout(() => { setStudents(initialStudents); setLoading(false); }, 1500);
     return () => clearTimeout(timer);
-  }, []);
+  }, [saved]);
+  useEffect(() => {
+    if (loading) return; // Never overwrite storage with the temporary empty loading state.
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(students)); }
+    catch { setStorageWarning('Changes are available in this session, but browser storage could not save them.'); }
+  }, [students, loading]);
   const [sort, setSort] = useState('default');
   const [query, setQuery] = useState('');
   const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
@@ -42,10 +51,6 @@ export default function StudentProvider({ children }) {
     setQuery('');
     return {};
   }
-  return <StudentContext.Provider value={{ students, loading, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite, addStudent, removeStudent }}>{children}</StudentContext.Provider>;
+  return <StudentContext.Provider value={{ students, loading, storageWarning, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite, addStudent, removeStudent }}>{children}</StudentContext.Provider>;
 }
 StudentProvider.propTypes = { children: PropTypes.node.isRequired };
-
-
-
-

@@ -20,6 +20,7 @@ test('fits mobile and tablet screens with loaded avatars', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(await page.locator('.avatar').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0))).toBe(true);
   }
-  await page.screenshot({ path: 'test-results/lab-2-desktop.png', fullPage: true });
+  await page.screenshot({ path: 'test-results/lab-3-desktop.png', fullPage: true });
 });
+
 

@@ -122,3 +122,4 @@ button:disabled { opacity: .55; cursor: wait; }
 .remove-button { color: #aa2f28; margin: 12px 0 0 10px; }
 [data-theme="dark"] .remove-button { color: #ffafa2; }
 .student-card { overflow-wrap: anywhere; }
+.storage-warning { padding: 16px; border: 1px solid var(--line); background: var(--soft); border-radius: 10px; margin-top: 24px; }

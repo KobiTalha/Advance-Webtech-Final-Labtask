@@ -9,14 +9,14 @@ import StatBadge from './components/StatBadge';
 import { StudentContext } from './context/StudentContext';
 
 export default function App() {
-  const { students, loading, setQuery, visibleStudents } = useContext(StudentContext);
+  const { students, loading, storageWarning, setQuery, visibleStudents } = useContext(StudentContext);
   useEffect(() => {
     document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
   }, [visibleStudents.length]);
   return (
     <div className="dashboard">
       <DashboardHeader />
-      <main id="overview">
+      <main id="overview">{storageWarning && <p className="storage-warning" role="alert">{storageWarning}</p>}
         <section className="welcome">
           <p className="eyebrow">ACADEMIC WORKSPACE / FALL 2026</p>
           <h2>Every student.<br />A world of potential.</h2>
@@ -38,6 +38,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
