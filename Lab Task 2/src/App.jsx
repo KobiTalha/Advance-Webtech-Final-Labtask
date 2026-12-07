@@ -1,4 +1,5 @@
-﻿import SearchBar from './components/SearchBar';
+﻿import SortControls from './components/SortControls';
+import SearchBar from './components/SearchBar';
 import LoadingSpinner from './components/LoadingSpinner';
 import { useEffect, useState } from 'react';
 import DashboardHeader from './components/DashboardHeader';
@@ -12,6 +13,7 @@ export default function App() {
   function changeFavorite(id, next) {
     setFavorites(previous => ({ ...previous, [id]: next }));
   }
+  const [sort, setSort] = useState('default');
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   useEffect(() => {
@@ -20,12 +22,14 @@ export default function App() {
       setLoading(false);
     }, 1500);
     const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
+  if (sort === 'name') visibleStudents.sort((a, b) => a.name.localeCompare(b.name));
   useEffect(() => {
     document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
   }, [visibleStudents.length]);
   return () => clearTimeout(timer);
   }, []);
   const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
+  if (sort === 'name') visibleStudents.sort((a, b) => a.name.localeCompare(b.name));
   useEffect(() => {
     document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
   }, [visibleStudents.length]);
@@ -45,7 +49,7 @@ export default function App() {
         </section>
         <section id="students" aria-labelledby="students-heading">
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
-          <SearchBar query={query} onQueryChange={setQuery} />{loading && <LoadingSpinner />}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} isFavorite={Boolean(favorites[student.id])} onFavoriteChange={changeFavorite} />)}</div>
+          <SearchBar query={query} onQueryChange={setQuery} /><SortControls sort={sort} onSortChange={setSort} />{loading && <LoadingSpinner />}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} isFavorite={Boolean(favorites[student.id])} onFavoriteChange={changeFavorite} />)}</div>
         </section>
       </main>
       <footer id="about">Campus / Student success, together.</footer>
@@ -53,6 +57,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
