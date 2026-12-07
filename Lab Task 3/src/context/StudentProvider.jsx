@@ -20,6 +20,14 @@ export default function StudentProvider({ children }) {
   function changeFavorite(id, next) {
     setFavorites(previous => ({ ...previous, [id]: next }));
   }
+  function removeStudent(id) {
+    setStudents(previous => previous.filter(student => student.id !== id));
+    setFavorites(previous => {
+      const remaining = { ...previous };
+      delete remaining[id];
+      return remaining;
+    });
+  }
   function addStudent(values) {
     if (loading) return { id: 'Please wait for the roster to load.' };
     const errors = validateStudent(values, students);
@@ -34,9 +42,10 @@ export default function StudentProvider({ children }) {
     setQuery('');
     return {};
   }
-  return <StudentContext.Provider value={{ students, loading, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite, addStudent }}>{children}</StudentContext.Provider>;
+  return <StudentContext.Provider value={{ students, loading, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite, addStudent, removeStudent }}>{children}</StudentContext.Provider>;
 }
 StudentProvider.propTypes = { children: PropTypes.node.isRequired };
+
 
 
 

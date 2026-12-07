@@ -119,3 +119,6 @@ input[aria-invalid="true"] { border-color: #aa2f28; }
 [data-theme="dark"] input[aria-invalid="true"] { border-color: #ffafa2; }
 button:disabled { opacity: .55; cursor: wait; }
 .registration .success-notice { background: var(--surface); color: var(--ink); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
+.remove-button { color: #aa2f28; margin: 12px 0 0 10px; }
+[data-theme="dark"] .remove-button { color: #ffafa2; }
+.student-card { overflow-wrap: anywhere; }
