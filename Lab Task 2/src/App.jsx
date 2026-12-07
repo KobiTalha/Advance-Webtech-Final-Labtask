@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react';
+﻿import LoadingSpinner from './components/LoadingSpinner';
+import { useEffect, useState } from 'react';
 import DashboardHeader from './components/DashboardHeader';
 import StudentCard from './components/StudentCard';
 import StatBadge from './components/StatBadge';
@@ -30,7 +31,7 @@ export default function App() {
         </section>
         <section id="students" aria-labelledby="students-heading">
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
-          <p role="status">{loading ? "Loading students..." : `${students.length} students loaded`}</p><div className="student-grid">{students.map(student => <StudentCard key={student.id} {...student} />)}</div>
+          {loading && <LoadingSpinner />}<div className="student-grid">{students.map(student => <StudentCard key={student.id} {...student} />)}</div>
         </section>
       </main>
       <footer id="about">Campus / Student success, together.</footer>
@@ -38,6 +39,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
