@@ -113,3 +113,8 @@ button:hover { border-color: var(--accent); }
 .primary-button { margin-top: 24px; background: var(--ink); color: var(--surface); border-color: var(--ink); }
 @media (max-width: 900px) { .registration { grid-template-columns: 1fr; gap: 16px; } }
 @media (max-width: 580px) { .registration { padding: 22px; } .form-grid { grid-template-columns: 1fr; } }
+.form-field .field-error { color: #aa2f28; font-size: .8rem; margin: 6px 0 0; }
+input[aria-invalid="true"] { border-color: #aa2f28; }
+[data-theme="dark"] .form-field .field-error { color: #ffafa2; }
+[data-theme="dark"] input[aria-invalid="true"] { border-color: #ffafa2; }
+button:disabled { opacity: .55; cursor: wait; }
