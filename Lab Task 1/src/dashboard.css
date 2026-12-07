@@ -1,0 +1,22 @@
+﻿:root {
+  --page: #f5f5ef;
+  --surface: #ffffff;
+  --ink: #203c30;
+  --muted: #637168;
+  --accent: #315e47;
+  --line: #dce3da;
+  --soft: #e9efe6;
+  --font-body: 1rem;
+  --font-small: .8rem;
+  --space: 1rem;
+  --radius: 18px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-size: var(--font-body); line-height: 1.6; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+h1, h2, h3, p { margin-top: 0; }
