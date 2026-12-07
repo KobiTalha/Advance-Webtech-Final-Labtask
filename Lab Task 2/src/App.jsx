@@ -22,6 +22,8 @@ export default function App() {
       setLoading(false);
     }, 1500);
     const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
+  // filter creates a fresh array, preserving the source order for Default order.
+  if (sort === 'gpa') visibleStudents.sort((a, b) => b.gpa - a.gpa);
   if (sort === 'name') visibleStudents.sort((a, b) => a.name.localeCompare(b.name));
   useEffect(() => {
     document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
@@ -29,6 +31,8 @@ export default function App() {
   return () => clearTimeout(timer);
   }, []);
   const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
+  // filter creates a fresh array, preserving the source order for Default order.
+  if (sort === 'gpa') visibleStudents.sort((a, b) => b.gpa - a.gpa);
   if (sort === 'name') visibleStudents.sort((a, b) => a.name.localeCompare(b.name));
   useEffect(() => {
     document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
@@ -57,6 +61,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 

@@ -81,3 +81,6 @@ button:hover { border-color: var(--accent); }
 .favorite-button { margin-top: 22px; }
 .favorite-button.is-favorite { background: var(--accent); color: white; border-color: var(--accent); }
 .favorite-count { white-space: nowrap; border-radius: 99px; padding: 6px 12px; background: var(--soft); font-size: .8rem; }
+.sort-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.sort-controls button { font-size: .8rem; }
+.sort-controls button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
