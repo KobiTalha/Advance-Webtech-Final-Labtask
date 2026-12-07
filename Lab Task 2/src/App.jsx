@@ -1,4 +1,5 @@
-﻿import LoadingSpinner from './components/LoadingSpinner';
+﻿import SearchBar from './components/SearchBar';
+import LoadingSpinner from './components/LoadingSpinner';
 import { useEffect, useState } from 'react';
 import DashboardHeader from './components/DashboardHeader';
 import StudentCard from './components/StudentCard';
@@ -7,6 +8,7 @@ import { initialStudents } from './data/students';
 
 export default function App() {
   const [students, setStudents] = useState([]);
+  const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -31,7 +33,7 @@ export default function App() {
         </section>
         <section id="students" aria-labelledby="students-heading">
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
-          {loading && <LoadingSpinner />}<div className="student-grid">{students.map(student => <StudentCard key={student.id} {...student} />)}</div>
+          <SearchBar query={query} onQueryChange={setQuery} />{loading && <LoadingSpinner />}<div className="student-grid">{students.map(student => <StudentCard key={student.id} {...student} />)}</div>
         </section>
       </main>
       <footer id="about">Campus / Student success, together.</footer>
@@ -39,6 +41,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
