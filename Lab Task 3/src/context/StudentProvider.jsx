@@ -15,7 +15,12 @@ export default function StudentProvider({ children }) {
   // filter creates a fresh array, preserving the source order for Default order.
   if (sort === 'gpa') visibleStudents.sort((a, b) => b.gpa - a.gpa);
   if (sort === 'name') visibleStudents.sort((a, b) => a.name.localeCompare(b.name));
-  return <StudentContext.Provider value={{ students, loading, query, setQuery, sort, setSort, visibleStudents }}>{children}</StudentContext.Provider>;
+  const [favorites, setFavorites] = useState({});
+  function changeFavorite(id, next) {
+    setFavorites(previous => ({ ...previous, [id]: next }));
+  }
+  return <StudentContext.Provider value={{ students, loading, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite }}>{children}</StudentContext.Provider>;
 }
 StudentProvider.propTypes = { children: PropTypes.node.isRequired };
+
 

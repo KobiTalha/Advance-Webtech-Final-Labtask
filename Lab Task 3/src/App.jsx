@@ -1,18 +1,14 @@
 ﻿import SortControls from './components/SortControls';
 import SearchBar from './components/SearchBar';
 import LoadingSpinner from './components/LoadingSpinner';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect } from 'react';
 import DashboardHeader from './components/DashboardHeader';
 import StudentCard from './components/StudentCard';
 import StatBadge from './components/StatBadge';
 import { StudentContext } from './context/StudentContext';
 
 export default function App() {
-  const { students, loading, query, setQuery, sort, setSort, visibleStudents } = useContext(StudentContext);
-  const [favorites, setFavorites] = useState({});
-  function changeFavorite(id, next) {
-    setFavorites(previous => ({ ...previous, [id]: next }));
-  }
+  const { students, loading, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite } = useContext(StudentContext);
   useEffect(() => {
     document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
   }, [visibleStudents.length]);
@@ -40,5 +36,6 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
