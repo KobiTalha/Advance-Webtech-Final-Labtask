@@ -15,10 +15,10 @@ export default function App() {
       setStudents(initialStudents);
       setLoading(false);
     }, 1500);
-    const visibleStudents = students.filter(student => student.name.toLowerCase().includes(query.trim().toLowerCase()));
+    const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
   return () => clearTimeout(timer);
   }, []);
-  const visibleStudents = students.filter(student => student.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
   return (
     <div className="dashboard">
       <DashboardHeader />
@@ -43,6 +43,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
