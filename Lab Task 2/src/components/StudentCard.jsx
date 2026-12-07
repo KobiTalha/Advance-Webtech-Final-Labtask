@@ -1,10 +1,12 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import CourseTag from './CourseTag';
 import StatBadge from './StatBadge';
 
 export default function StudentCard({ name, id, gpa, major, avatar, courses = [], credits = 0, isFavorite = false, onFavoriteChange }) {
   const [favorite, setFavorite] = useState(isFavorite);
+  // Keep the local toggle aligned with the parent when a card is remounted or updated.
+  useEffect(() => { setFavorite(isFavorite); }, [isFavorite]);
   return (
     <article className="student-card">
       <div className="profile">
@@ -25,5 +27,6 @@ StudentCard.propTypes = {
   avatar: PropTypes.string.isRequired, credits: PropTypes.number,
   courses: PropTypes.arrayOf(PropTypes.shape({ courseName: PropTypes.string.isRequired, color: PropTypes.string })),
 };
+
 
 
