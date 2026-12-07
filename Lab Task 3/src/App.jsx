@@ -8,13 +8,13 @@ import StatBadge from './components/StatBadge';
 import { StudentContext } from './context/StudentContext';
 
 export default function App() {
-  const { students, loading, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite } = useContext(StudentContext);
+  const { students, loading, setQuery, visibleStudents } = useContext(StudentContext);
   useEffect(() => {
     document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
   }, [visibleStudents.length]);
   return (
     <div className="dashboard">
-      <DashboardHeader favoriteCount={Object.values(favorites).filter(Boolean).length} />
+      <DashboardHeader />
       <main id="overview">
         <section className="welcome">
           <p className="eyebrow">ACADEMIC WORKSPACE / FALL 2026</p>
@@ -28,7 +28,7 @@ export default function App() {
         </section>
         <section id="students" aria-labelledby="students-heading">
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
-          <SearchBar query={query} onQueryChange={setQuery} /><SortControls sort={sort} onSortChange={setSort} />{loading && <LoadingSpinner />}{!loading && <p className="results-count" role="status">Showing {visibleStudents.length} of {students.length} students</p>}{!loading && visibleStudents.length === 0 && <div className="empty-state"><h3>No students found</h3><p>Try another name or major.</p><button type="button" onClick={() => setQuery("")}>Clear search</button></div>}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} isFavorite={Boolean(favorites[student.id])} onFavoriteChange={changeFavorite} />)}</div>
+          <SearchBar /><SortControls />{loading && <LoadingSpinner />}{!loading && <p className="results-count" role="status">Showing {visibleStudents.length} of {students.length} students</p>}{!loading && visibleStudents.length === 0 && <div className="empty-state"><h3>No students found</h3><p>Try another name or major.</p><button type="button" onClick={() => setQuery("")}>Clear search</button></div>}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} />)}</div>
         </section>
       </main>
       <footer id="about">Campus / Student success, together.</footer>
@@ -36,6 +36,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
