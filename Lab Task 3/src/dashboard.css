@@ -87,3 +87,13 @@ button:hover { border-color: var(--accent); }
 .results-count { color: var(--muted); font-size: .8rem; }
 .empty-state { text-align: center; padding: 48px 24px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
 .empty-state p { color: var(--muted); }
+:root[data-theme="dark"] {
+  --page: #14201a;
+  --surface: #1d2d24;
+  --ink: #edf3e9;
+  --muted: #b0c0b3;
+  --accent: #8abd9d;
+  --line: #3b5041;
+  --soft: #273b2e;
+  color-scheme: dark;
+}
