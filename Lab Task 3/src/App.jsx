@@ -1,28 +1,20 @@
 ﻿import SortControls from './components/SortControls';
 import SearchBar from './components/SearchBar';
 import LoadingSpinner from './components/LoadingSpinner';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import DashboardHeader from './components/DashboardHeader';
 import StudentCard from './components/StudentCard';
 import StatBadge from './components/StatBadge';
-import { initialStudents } from './data/students';
+import { StudentContext } from './context/StudentContext';
 
 export default function App() {
-  const [students, setStudents] = useState([]);
+  const { students, loading } = useContext(StudentContext);
   const [favorites, setFavorites] = useState({});
   function changeFavorite(id, next) {
     setFavorites(previous => ({ ...previous, [id]: next }));
   }
   const [sort, setSort] = useState('default');
   const [query, setQuery] = useState('');
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setStudents(initialStudents);
-      setLoading(false);
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, []);
   const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
   // filter creates a fresh array, preserving the source order for Default order.
   if (sort === 'gpa') visibleStudents.sort((a, b) => b.gpa - a.gpa);
@@ -54,3 +46,4 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
