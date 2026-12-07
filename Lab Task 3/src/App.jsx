@@ -1,4 +1,5 @@
-﻿import SortControls from './components/SortControls';
+﻿import AddStudentForm from './components/AddStudentForm';
+import SortControls from './components/SortControls';
 import SearchBar from './components/SearchBar';
 import LoadingSpinner from './components/LoadingSpinner';
 import { useContext, useEffect } from 'react';
@@ -30,12 +31,14 @@ export default function App() {
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
           <SearchBar /><SortControls />{loading && <LoadingSpinner />}{!loading && <p className="results-count" role="status">Showing {visibleStudents.length} of {students.length} students</p>}{!loading && visibleStudents.length === 0 && <div className="empty-state"><h3>No students found</h3><p>Try another name or major.</p><button type="button" onClick={() => setQuery("")}>Clear search</button></div>}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} />)}</div>
         </section>
+        <AddStudentForm />
       </main>
       <footer id="about">Campus / Student success, together.</footer>
     </div>
   );
 }
 App.propTypes = {};
+
 
 
 
