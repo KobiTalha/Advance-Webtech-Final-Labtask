@@ -16,8 +16,10 @@ test('fits mobile and tablet screens with loaded avatars', async ({ page }) => {
   for (const width of [375, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
+    await expect(page.locator('.student-card')).toHaveCount(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(await page.locator('.avatar').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0))).toBe(true);
   }
-  await page.screenshot({ path: 'test-results/lab-1-desktop.png', fullPage: true });
+  await page.screenshot({ path: 'test-results/lab-2-desktop.png', fullPage: true });
 });
+

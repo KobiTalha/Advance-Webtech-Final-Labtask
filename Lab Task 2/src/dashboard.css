@@ -84,3 +84,6 @@ button:hover { border-color: var(--accent); }
 .sort-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
 .sort-controls button { font-size: .8rem; }
 .sort-controls button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+.results-count { color: var(--muted); font-size: .8rem; }
+.empty-state { text-align: center; padding: 48px 24px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+.empty-state p { color: var(--muted); }

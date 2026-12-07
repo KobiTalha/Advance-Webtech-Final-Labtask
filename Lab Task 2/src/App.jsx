@@ -21,14 +21,7 @@ export default function App() {
       setStudents(initialStudents);
       setLoading(false);
     }, 1500);
-    const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
-  // filter creates a fresh array, preserving the source order for Default order.
-  if (sort === 'gpa') visibleStudents.sort((a, b) => b.gpa - a.gpa);
-  if (sort === 'name') visibleStudents.sort((a, b) => a.name.localeCompare(b.name));
-  useEffect(() => {
-    document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
-  }, [visibleStudents.length]);
-  return () => clearTimeout(timer);
+    return () => clearTimeout(timer);
   }, []);
   const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
   // filter creates a fresh array, preserving the source order for Default order.
@@ -53,7 +46,7 @@ export default function App() {
         </section>
         <section id="students" aria-labelledby="students-heading">
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
-          <SearchBar query={query} onQueryChange={setQuery} /><SortControls sort={sort} onSortChange={setSort} />{loading && <LoadingSpinner />}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} isFavorite={Boolean(favorites[student.id])} onFavoriteChange={changeFavorite} />)}</div>
+          <SearchBar query={query} onQueryChange={setQuery} /><SortControls sort={sort} onSortChange={setSort} />{loading && <LoadingSpinner />}{!loading && <p className="results-count" role="status">Showing {visibleStudents.length} of {students.length} students</p>}{!loading && visibleStudents.length === 0 && <div className="empty-state"><h3>No students found</h3><p>Try another name or major.</p><button type="button" onClick={() => setQuery("")}>Clear search</button></div>}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} isFavorite={Boolean(favorites[student.id])} onFavoriteChange={changeFavorite} />)}</div>
         </section>
       </main>
       <footer id="about">Campus / Student success, together.</footer>
@@ -61,15 +54,3 @@ export default function App() {
   );
 }
 App.propTypes = {};
-
-
-
-
-
-
-
-
-
-
-
-
