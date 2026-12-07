@@ -25,7 +25,7 @@ export default function App() {
   const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
   return (
     <div className="dashboard">
-      <DashboardHeader />
+      <DashboardHeader favoriteCount={Object.values(favorites).filter(Boolean).length} />
       <main id="overview">
         <section className="welcome">
           <p className="eyebrow">ACADEMIC WORKSPACE / FALL 2026</p>
@@ -47,6 +47,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
