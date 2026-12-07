@@ -8,17 +8,11 @@ import StatBadge from './components/StatBadge';
 import { StudentContext } from './context/StudentContext';
 
 export default function App() {
-  const { students, loading } = useContext(StudentContext);
+  const { students, loading, query, setQuery, sort, setSort, visibleStudents } = useContext(StudentContext);
   const [favorites, setFavorites] = useState({});
   function changeFavorite(id, next) {
     setFavorites(previous => ({ ...previous, [id]: next }));
   }
-  const [sort, setSort] = useState('default');
-  const [query, setQuery] = useState('');
-  const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
-  // filter creates a fresh array, preserving the source order for Default order.
-  if (sort === 'gpa') visibleStudents.sort((a, b) => b.gpa - a.gpa);
-  if (sort === 'name') visibleStudents.sort((a, b) => a.name.localeCompare(b.name));
   useEffect(() => {
     document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
   }, [visibleStudents.length]);
@@ -46,4 +40,5 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
