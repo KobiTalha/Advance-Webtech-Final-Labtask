@@ -20,9 +20,15 @@ export default function App() {
       setLoading(false);
     }, 1500);
     const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
+  useEffect(() => {
+    document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
+  }, [visibleStudents.length]);
   return () => clearTimeout(timer);
   }, []);
   const visibleStudents = students.filter(student => [student.name, student.major].some(value => value.toLowerCase().includes(query.trim().toLowerCase())));
+  useEffect(() => {
+    document.title = 'Dashboard — ' + visibleStudents.length + ' Students';
+  }, [visibleStudents.length]);
   return (
     <div className="dashboard">
       <DashboardHeader favoriteCount={Object.values(favorites).filter(Boolean).length} />
@@ -47,6 +53,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
