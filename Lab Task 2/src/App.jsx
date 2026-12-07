@@ -8,6 +8,10 @@ import { initialStudents } from './data/students';
 
 export default function App() {
   const [students, setStudents] = useState([]);
+  const [favorites, setFavorites] = useState({});
+  function changeFavorite(id, next) {
+    setFavorites(previous => ({ ...previous, [id]: next }));
+  }
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   useEffect(() => {
@@ -35,7 +39,7 @@ export default function App() {
         </section>
         <section id="students" aria-labelledby="students-heading">
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
-          <SearchBar query={query} onQueryChange={setQuery} />{loading && <LoadingSpinner />}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} />)}</div>
+          <SearchBar query={query} onQueryChange={setQuery} />{loading && <LoadingSpinner />}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} isFavorite={Boolean(favorites[student.id])} onFavoriteChange={changeFavorite} />)}</div>
         </section>
       </main>
       <footer id="about">Campus / Student success, together.</footer>
@@ -43,6 +47,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
