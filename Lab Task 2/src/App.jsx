@@ -1,11 +1,14 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import DashboardHeader from './components/DashboardHeader';
 import StudentCard from './components/StudentCard';
 import StatBadge from './components/StatBadge';
 import { initialStudents } from './data/students';
 
 export default function App() {
-  const [students] = useState(initialStudents);
+  const [students, setStudents] = useState([]);
+  useEffect(() => {
+    setStudents(initialStudents);
+  }, []);
   return (
     <div className="dashboard">
       <DashboardHeader />
@@ -17,7 +20,7 @@ export default function App() {
         </section>
         <section className="summary" aria-label="Dashboard statistics">
           <StatBadge label="Students" value={students.length} />
-          <StatBadge label="Average GPA" value={(students.reduce((sum, s) => sum + s.gpa, 0) / students.length).toFixed(2)} />
+          <StatBadge label="Average GPA" value={(students.length ? students.reduce((sum, s) => sum + s.gpa, 0) / students.length : 0).toFixed(2)} />
           <StatBadge label="Semester" value="Fall 2026" />
         </section>
         <section id="students" aria-labelledby="students-heading">
@@ -30,4 +33,5 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
