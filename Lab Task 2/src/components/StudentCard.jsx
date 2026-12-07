@@ -1,8 +1,10 @@
-﻿import PropTypes from 'prop-types';
+﻿import { useState } from 'react';
+import PropTypes from 'prop-types';
 import CourseTag from './CourseTag';
 import StatBadge from './StatBadge';
 
 export default function StudentCard({ name, id, gpa, major, avatar, courses = [], credits = 0 }) {
+  const [favorite, setFavorite] = useState(false);
   return (
     <article className="student-card">
       <div className="profile">
@@ -12,6 +14,7 @@ export default function StudentCard({ name, id, gpa, major, avatar, courses = []
       </div>
       <div className="card-stats"><StatBadge label="GPA" value={gpa.toFixed(2)} /><StatBadge label="Credits" value={credits} /></div>
       <div className="courses" aria-label="Enrolled courses">{courses.map(course => <CourseTag key={course.courseName} {...course} />)}</div>
+      <button type="button" className={`favorite-button ${favorite ? "is-favorite" : ""}`} aria-pressed={favorite} aria-label={`Favorite ${name}`} onClick={() => setFavorite(value => !value)}>{favorite ? "★ Favorited" : "☆ Favorite"}</button>
     </article>
   );
 }
@@ -21,3 +24,4 @@ StudentCard.propTypes = {
   avatar: PropTypes.string.isRequired, credits: PropTypes.number,
   courses: PropTypes.arrayOf(PropTypes.shape({ courseName: PropTypes.string.isRequired, color: PropTypes.string })),
 };
+
