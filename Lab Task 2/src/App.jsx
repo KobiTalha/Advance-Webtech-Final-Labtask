@@ -15,8 +15,10 @@ export default function App() {
       setStudents(initialStudents);
       setLoading(false);
     }, 1500);
-    return () => clearTimeout(timer);
+    const visibleStudents = students.filter(student => student.name.toLowerCase().includes(query.trim().toLowerCase()));
+  return () => clearTimeout(timer);
   }, []);
+  const visibleStudents = students.filter(student => student.name.toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <div className="dashboard">
       <DashboardHeader />
@@ -33,7 +35,7 @@ export default function App() {
         </section>
         <section id="students" aria-labelledby="students-heading">
           <div className="section-heading"><div><p className="eyebrow">THE CAMPUS COMMUNITY</p><h2 id="students-heading">Student directory</h2></div><span>Learn. Connect. Grow.</span></div>
-          <SearchBar query={query} onQueryChange={setQuery} />{loading && <LoadingSpinner />}<div className="student-grid">{students.map(student => <StudentCard key={student.id} {...student} />)}</div>
+          <SearchBar query={query} onQueryChange={setQuery} />{loading && <LoadingSpinner />}<div className="student-grid">{visibleStudents.map(student => <StudentCard key={student.id} {...student} />)}</div>
         </section>
       </main>
       <footer id="about">Campus / Student success, together.</footer>
@@ -41,6 +43,7 @@ export default function App() {
   );
 }
 App.propTypes = {};
+
 
 
 
