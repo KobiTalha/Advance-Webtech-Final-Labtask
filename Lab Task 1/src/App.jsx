@@ -1,5 +1,6 @@
 ﻿import DashboardHeader from './components/DashboardHeader';
 export default function App() {
-  return <div className="dashboard"><main id="overview"><DashboardHeader /><section id="students" aria-labelledby="students-heading"><h2 id="students-heading">Student directory</h2><div className="student-grid" /></section></main><footer>Campus / Student success, together.</footer></div>;
+  return <div className="dashboard"><main id="overview"><DashboardHeader /><section className="welcome"><p className="eyebrow">ACADEMIC WORKSPACE / FALL 2026</p><h2>Every student. A world of potential.</h2><p>Meet your campus community and explore what everyone is learning.</p></section><section id="students" aria-labelledby="students-heading"><h2 id="students-heading">Student directory</h2><div className="student-grid" /></section></main><footer id="about">Campus / Student success, together.</footer></div>;
 }
+
 
