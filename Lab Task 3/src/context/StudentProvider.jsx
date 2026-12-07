@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { canonicalId, validateStudent } from '../utils/validation';
+import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { StudentContext } from './StudentContext';
 import { initialStudents } from '../data/students';
@@ -19,8 +20,23 @@ export default function StudentProvider({ children }) {
   function changeFavorite(id, next) {
     setFavorites(previous => ({ ...previous, [id]: next }));
   }
-  return <StudentContext.Provider value={{ students, loading, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite }}>{children}</StudentContext.Provider>;
+  function addStudent(values) {
+    if (loading) return { id: 'Please wait for the roster to load.' };
+    const errors = validateStudent(values, students);
+    if (Object.keys(errors).length) return errors;
+    const student = {
+      id: canonicalId(values.id), name: values.name.trim(), major: values.major.trim(),
+      gpa: Number(values.gpa), credits: 0, avatar: '/avatar.svg',
+      courses: [...new Set(values.courses.split(',').map(course => course.trim()).filter(Boolean))].map(courseName => ({ courseName, color: '#315e47' })),
+    };
+    setStudents(previous => [...previous, student]);
+    // Clear search so the new record is immediately visible in the directory.
+    setQuery('');
+    return {};
+  }
+  return <StudentContext.Provider value={{ students, loading, query, setQuery, sort, setSort, visibleStudents, favorites, changeFavorite, addStudent }}>{children}</StudentContext.Provider>;
 }
 StudentProvider.propTypes = { children: PropTypes.node.isRequired };
+
 
 

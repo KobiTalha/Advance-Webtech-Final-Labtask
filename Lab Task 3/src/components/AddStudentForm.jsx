@@ -11,14 +11,17 @@ const fields = [
 ];
 export default function AddStudentForm() {
   const [values, setValues] = useState(emptyForm);
-  const { students, loading } = useContext(StudentContext);
+  const { students, loading, addStudent } = useContext(StudentContext);
   const [errors, setErrors] = useState({});
   function handleSubmit(event) {
     event.preventDefault();
     const nextErrors = validateStudent(values, students);
     setErrors(nextErrors);
     const firstInvalid = Object.keys(nextErrors)[0];
-    if (firstInvalid) document.getElementById('register-' + firstInvalid).focus();
+    if (firstInvalid) { document.getElementById('register-' + firstInvalid).focus(); return; }
+    const submissionErrors = addStudent(values);
+    if (Object.keys(submissionErrors).length) { setErrors(submissionErrors); return; }
+    setValues(emptyForm);
   }
   return (
     <section className="registration" id="registration" aria-labelledby="registration-heading">
@@ -31,4 +34,5 @@ export default function AddStudentForm() {
   );
 }
 AddStudentForm.propTypes = {};
+
 
