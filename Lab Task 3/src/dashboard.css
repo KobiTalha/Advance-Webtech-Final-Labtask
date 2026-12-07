@@ -97,3 +97,9 @@ button:hover { border-color: var(--accent); }
   --soft: #273b2e;
   color-scheme: dark;
 }
+.course-tag { color: var(--course-color); border-color: var(--course-color); background: var(--surface); }
+[data-theme="dark"] .course-tag { color: var(--ink); border-color: var(--line); background: var(--soft); box-shadow: inset 3px 0 var(--course-color); }
+[data-theme="dark"] .favorite-button.is-favorite,
+[data-theme="dark"] .sort-controls button[aria-pressed="true"] { color: var(--page); }
+.dashboard-header { flex-wrap: wrap; }
+.dashboard-header > button { font-size: .8rem; white-space: nowrap; }
